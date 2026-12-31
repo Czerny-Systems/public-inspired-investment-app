@@ -54,7 +54,6 @@ node scripts/capture-screenshots.mjs      # real headless captures, phone + desk
 python3 scripts/build-demo-assets.py      # phone frames, hero, animated demo, MP4
 ```
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 2. Screenshots
 
@@ -76,7 +75,6 @@ Desktop (1440×900, glass sidebar layout):
 
 ![Desktop discover](docs/screenshots/desktop-discover.svg)
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 3. What this is — and what it is not
 
@@ -86,7 +84,6 @@ Northstar Invest is a deliberate, full-system practice build: the complete shape
 - **It is** production-shaped: versioned API, idempotent orders, problem-details errors, rate limiting, Docker, CI definition, docs, ADRs.
 - **It is not** a brokerage. No real money, no real market data, no real users, no returns. Licensing, KYC/AML, and market-data agreements are the explicit gate between this study and a real product ([§18](#18-honesty-scope-and-the-licensing-gate)).
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 4. Feature matrix
 
@@ -118,7 +115,6 @@ iPhone-style liquid glass, rendered in black: a pure-black canvas with ambient a
 
 Full tokens, glass recipe, typography, spacing, motion, and do/don't rules: [docs/design-system.md](docs/design-system.md) and [ADR 0005](docs/adr/0005-liquid-glass-design.md).
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 6. Architecture
 
@@ -143,7 +139,6 @@ flowchart LR
 - **One source of truth.** Shared contracts in `packages/shared`, one nav model, one entity→DTO mapping place, shared UI primitives — no duplicate logic.
 - Deep dive: [docs/architecture.md](docs/architecture.md).
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 7. Tech stack
 
@@ -156,7 +151,6 @@ flowchart LR
 | Deployment | Docker (nginx SPA + multi-stage .NET), docker-compose |
 | Docs | Markdown suite + ADRs under `docs/` |
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 8. Project structure
 
@@ -422,7 +416,6 @@ docker compose up --build
 # Web http://localhost:8081 · API http://localhost:5080/api/v1/health
 ```
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 10. Configuration and environment variables
 
@@ -437,7 +430,6 @@ docker compose up --build
 
 No secrets are required to run this project, and none are committed. See `apps/web/.env.example`.
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 11. API reference summary
 
@@ -460,7 +452,6 @@ No secrets are required to run this project, and none are committed. See `apps/w
 
 Errors are RFC 9457 problem details. Full reference with examples: [docs/api-reference.md](docs/api-reference.md).
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 12. Data model and simulated market
 
@@ -483,7 +474,6 @@ dotnet test apps/api/Northstar.Api.Tests      # 35 xUnit tests
 - Honest caveat: the C# suite must be run on a machine with the .NET 8 SDK; it was authored and reviewed for correctness in an environment without one. Your local `dotnet test` is the verdict.
 - Strategy and coverage map: [docs/testing.md](docs/testing.md).
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 14. Deployment and production checklist
 
@@ -491,19 +481,16 @@ dotnet test apps/api/Northstar.Api.Tests      # 35 xUnit tests
 - CI definition at `.github/workflows/ci.yml` (note: if your clone lacks it, the publishing token lacked workflow permission — add it via the GitHub web UI or `git push` to activate CI).
 - Operator steps for a real deployment — domain, TLS, reverse proxy, log aggregation, backups once persistence exists — are separated from what is already done in [docs/deployment.md](docs/deployment.md).
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 15. Security
 
 Security headers, config-driven CORS, fixed-window rate limiting, problem-details errors without internals, structured request logging without bodies, no secrets in code or repo, and a simulation-appropriate threat model. What real money would additionally require — auth, persistence, encryption, audit, licensing — is spelled out in [docs/security.md](docs/security.md), not hand-waved.
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 16. Accessibility
 
 Skip link, landmarks, labelled controls, switch/tab/dialog semantics, focus-visible rings, Escape-to-close sheets with focus return, arrow-key tabs, chart text alternatives with values, live regions for toasts, contrast-checked glass, reduced-motion support. Detail: [docs/accessibility.md](docs/accessibility.md).
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 17. Performance
 
@@ -518,13 +505,11 @@ Measured, not invented: production JS ≈248 kB (76 kB gzip), CSS ≈16 kB (4.4 
 - **Inspired by, not copied.** Original name, branding, copy, and screens. No third-party trademarks or proprietary content.
 - **Complete minus licensing and money.** Everything else — product surface, API, tests, deployment, docs — is built as if it were real, because the engineering discipline is the point.
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 19. Roadmap and contributing
 
 Roadmap phases and the licensing gate: [docs/roadmap.md](docs/roadmap.md). Architecture decisions: [docs/adr/](docs/adr/). Contribution workflow and standards: [docs/contributing.md](docs/contributing.md). Issue and pull-request templates are ready under `.github/`.
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 20. License and about Czerny Systems
 
@@ -536,7 +521,6 @@ Built by **Czerny Systems**, a software studio in Derry, New Hampshire, founded 
 - Email: czernysystems@gmail.com
 - Docs index: [docs/README.md](docs/README.md)
 
-<p align="center"><a href="#table-of-contents"><img src="docs/assets/back-to-top.svg" alt="⬆ Back to top" width="180"/></a></p>
 
 ## 21. Releases and packages
 

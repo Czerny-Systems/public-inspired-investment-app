@@ -4,8 +4,27 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Northstar.Api</RootNamespace>
+    <!-- NuGet package metadata (v1.0.0). Pack with:
+         dotnet pack apps/api/Northstar.Api -c Release -o artifacts
+         See docs/deployment.md, "Packaging (NuGet + npm)". -->
+    <IsPackable>true</IsPackable>
+    <PackageId>CzernySystems.Northstar.Api</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Czerny Systems</Authors>
+    <Company>Czerny Systems</Company>
+    <Product>Northstar Invest</Product>
+    <Description>Northstar Invest simulated-market API: C# ASP.NET Core minimal APIs for assets, search, portfolio, idempotent simulated orders, watchlists, recurring investments, price alerts, community feed, learn content, profile, and notifications under /api/v1. Simulated data only; not a brokerage and cannot trade real securities.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://www.czernysystems.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Czerny-Systems/public-inspired-investment-app</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>northstar-invest;simulated-investing;aspnetcore;api;czerny-systems</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.8.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 </Project>

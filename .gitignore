@@ -7,3 +7,9 @@ obj/
 !.env.example
 *.user
 *.tsbuildinfo
+
+# Release packaging outputs (never commit binaries)
+release-artifacts/
+artifacts/
+*.tgz
+*.nupkg

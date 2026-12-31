@@ -1,0 +1,53 @@
+{
+  "name": "@czerny-systems/northstar-shared",
+  "version": "1.0.0",
+  "description": "Shared TypeScript contracts for Northstar Invest: simulated-market asset, portfolio, order, watchlist, recurring, alert, feed, learn, profile, and health types mirrored by the C# API DTOs. Simulated data only; not a brokerage.",
+  "license": "MIT",
+  "author": "Czerny Systems",
+  "homepage": "https://www.czernysystems.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Czerny-Systems/public-inspired-investment-app.git",
+    "directory": "packages/shared"
+  },
+  "bugs": {
+    "url": "https://github.com/Czerny-Systems/public-inspired-investment-app/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "keywords": [
+    "northstar-invest",
+    "simulated-investing",
+    "typescript",
+    "contracts",
+    "czerny-systems"
+  ],
+  "devDependencies": {
+    "typescript": "^5.5.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

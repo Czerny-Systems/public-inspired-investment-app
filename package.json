@@ -1,1 +1,17 @@
-{"description":"Northstar Invest: simulated investing practice app. React frontend, C# ASP.NET Core backend.","name":"northstar-invest","private":true,"scripts":{"build:web":"npm --prefix apps/web run build","dev:web":"npm --prefix apps/web run dev","test:web":"npm --prefix apps/web run test"},"version":"0.1.0"}
+{
+  "description": "Northstar Invest: simulated investing practice app. React frontend, C# ASP.NET Core backend.",
+  "name": "northstar-invest",
+  "private": true,
+  "scripts": {
+    "build:web": "npm --prefix apps/web run build",
+    "dev:web": "npm --prefix apps/web run dev",
+    "test:web": "npm --prefix apps/web run test"
+  },
+  "version": "1.0.0",
+  "license": "MIT",
+  "homepage": "https://www.czernysystems.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Czerny-Systems/public-inspired-investment-app.git"
+  }
+}

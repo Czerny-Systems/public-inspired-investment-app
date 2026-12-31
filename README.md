@@ -34,6 +34,7 @@
 18. [Honesty, scope, and the licensing gate](#18-honesty-scope-and-the-licensing-gate)
 19. [Roadmap and contributing](#19-roadmap-and-contributing)
 20. [License and about Czerny Systems](#20-license-and-about-czerny-systems)
+21. [Releases and packages](#21-releases-and-packages)
 
 ---
 
@@ -145,7 +146,7 @@ flowchart LR
 
 ## 8. Project structure
 
-The complete tree — 165 tracked text files, roughly 10,155 lines of TypeScript, C#, CSS, and Markdown (excluding lockfiles and binary demo assets):
+The complete tree — 177 text files in the source tree (including the three workflow definitions, which activate once added to the repository — see [§21](#21-releases-and-packages)), about 12,201 lines of TypeScript, C#, CSS, and Markdown (excluding the lockfile and binary demo assets), measured at v1.0.0:
 
 ```text
 public-inspired-investment-app/
@@ -158,9 +159,13 @@ public-inspired-investment-app/
 │   ├── pull_request_template.md
 │   ├── workflows/
 │   │   ├── ci.yml
+│   │   ├── publish-packages.yml
+│   │   ├── release.yml
 ├── .gitignore
+├── CHANGELOG.md
 ├── LICENSE
 ├── README.md
+├── RELEASE-v1.0.0.md
 ├── apps/
 │   ├── api/
 │   │   ├── .dockerignore
@@ -360,8 +365,15 @@ public-inspired-investment-app/
 ├── package.json
 ├── packages/
 │   ├── shared/
+│   │   ├── LICENSE
+│   │   ├── README.md
+│   │   ├── dist/
+│   │   │   ├── index.d.ts
+│   │   │   ├── index.js
+│   │   ├── package.json
 │   │   ├── src/
 │   │   │   ├── index.ts
+│   │   ├── tsconfig.json
 ├── scripts/
 │   ├── build-demo-assets.py
 │   ├── capture-screenshots.mjs
@@ -485,5 +497,60 @@ Built by **Czerny Systems**, a software studio in Derry, New Hampshire, founded 
 - Website: https://www.czernysystems.com
 - Email: czernysystems@gmail.com
 - Docs index: [docs/README.md](docs/README.md)
+
+## 21. Releases and packages
+
+Version **1.0.0** (2026-12-31) is the first tagged release. Full notes:
+[RELEASE-v1.0.0.md](RELEASE-v1.0.0.md); history in
+[CHANGELOG.md](CHANGELOG.md).
+
+- Releases: https://github.com/Czerny-Systems/public-inspired-investment-app/releases
+- Packages: https://github.com/orgs/Czerny-Systems/packages
+
+Two packages publish to GitHub Packages from this repository. Both carry
+simulated data only; neither connects to a real broker or real money.
+
+### npm: `@czerny-systems/northstar-shared`
+
+The shared TypeScript contracts (`packages/shared`), built to ESM
+JavaScript plus type declarations. GitHub Packages requires
+authentication even for public npm packages, so add a `.npmrc` next to
+your `package.json` (classic token with `read:packages`, supplied via
+environment, never committed):
+
+```ini
+@czerny-systems:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+```bash
+npm install @czerny-systems/northstar-shared@1.0.0
+```
+
+### NuGet: `CzernySystems.Northstar.Api`
+
+The C# ASP.NET Core API (`apps/api/Northstar.Api`), version 1.0.0, MIT.
+
+```bash
+dotnet add package CzernySystems.Northstar.Api --version 1.0.0 \
+  --source https://nuget.pkg.github.com/Czerny-Systems/index.json
+```
+
+GitHub Packages requires authentication for NuGet restore too; keep the
+token in a user-level `nuget.config` or environment variable.
+
+### How a release is cut
+
+`.github/workflows/release.yml` runs on a published release or `v*` tag:
+frontend `npm ci`, test, and build; backend `dotnet build`, `dotnet
+test`, and `dotnet pack`; shared package build and `npm pack`; outputs
+kept as workflow artifacts. `.github/workflows/publish-packages.yml`
+then publishes both packages to GitHub Packages with the workflow
+`GITHUB_TOKEN` (`permissions: packages: write`). Honest note: these
+workflows activate once the workflow files are added to the repository
+with an account or token that has workflow permission (GitHub web UI or
+a regular `git push`); until then, [docs/deployment.md](docs/deployment.md)
+gives the same pack and publish commands to run by hand, and no package
+should be assumed published until it appears on the packages page above.
 
 *Northstar Invest — serious engineering, simulated market, honest labels.*

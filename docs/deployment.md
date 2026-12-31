@@ -228,3 +228,93 @@ not deployment steps. They require broker-dealer licensing or a licensed
 partner, KYC/AML identity verification, and market-data licenses. No
 configuration change in this repository enables them, and none should be
 attempted. See [Roadmap](roadmap.md) and [Security](security.md).
+
+## Packaging (NuGet + npm)
+
+Version 1.0.0 ships two publishable packages, both aimed at GitHub
+Packages. Simulated data only, as everywhere in this project; neither
+package connects to a real broker or real money.
+
+### NuGet: CzernySystems.Northstar.Api
+
+Package metadata lives in `apps/api/Northstar.Api/Northstar.Api.csproj`
+(`PackageId`, `Version` 1.0.0, `Authors`, `Description`,
+`PackageLicenseExpression` MIT, `RepositoryUrl`, `PackageTags`, and the
+repository README as the package readme). On a machine with the .NET 8
+SDK, from the repository root (Git Bash friendly):
+
+```bash
+# Build, test, then pack
+dotnet build apps/api/Northstar.Api -c Release
+dotnet test apps/api/Northstar.Api.Tests -c Release
+dotnet pack apps/api/Northstar.Api -c Release -o artifacts
+# -> artifacts/CzernySystems.Northstar.Api.1.0.0.nupkg
+```
+
+Publish to GitHub Packages (needs a token with `write:packages`; in
+GitHub Actions the workflow `GITHUB_TOKEN` is used instead, see
+`.github/workflows/publish-packages.yml`):
+
+```bash
+dotnet nuget push "artifacts/*.nupkg" \
+  --source https://nuget.pkg.github.com/Czerny-Systems/index.json \
+  --api-key "$GITHUB_TOKEN" \
+  --skip-duplicate
+```
+
+Consume it:
+
+```bash
+dotnet add package CzernySystems.Northstar.Api --version 1.0.0 \
+  --source https://nuget.pkg.github.com/Czerny-Systems/index.json
+```
+
+GitHub Packages requires authentication for NuGet restore too; keep the
+token in a user-level `nuget.config` or environment variable, never in
+the repository.
+
+Honest caveat: the C# code was authored and reviewed in an environment
+without the .NET SDK, so `dotnet pack` has not been run there. Your
+local build, test, and pack are the verdict.
+
+### npm: @czerny-systems/northstar-shared
+
+The shared TypeScript contracts in `packages/shared` publish to GitHub
+Packages (`https://npm.pkg.github.com`) via `publishConfig` in
+`packages/shared/package.json`:
+
+```bash
+cd packages/shared
+npm install
+npm run build   # tsc -> dist/index.js + dist/index.d.ts
+npm pack        # local tarball; nothing published
+npm publish     # needs NODE_AUTH_TOKEN with write:packages
+```
+
+Consumers add a `.npmrc` (token via environment, never committed):
+
+```ini
+@czerny-systems:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+```bash
+npm install @czerny-systems/northstar-shared@1.0.0
+```
+
+### Releases and workflow activation
+
+Releases: https://github.com/Czerny-Systems/public-inspired-investment-app/releases
+Packages: https://github.com/orgs/Czerny-Systems/packages
+
+`.github/workflows/release.yml` verifies a release or `v*` tag
+(frontend install/test/build, backend build/test/pack, shared pack,
+artifacts uploaded) and `.github/workflows/publish-packages.yml`
+publishes both packages with `GITHUB_TOKEN`
+(`permissions: packages: write`). Both activate once the workflow
+files are present in the repository; if a publishing token lacks
+workflow permission, add them via the GitHub web UI or a regular
+`git push` from an account that has it. Until then, the commands above
+do the same work by hand.
+
+Website: https://www.czernysystems.com

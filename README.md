@@ -214,8 +214,11 @@ is explicitly out of scope.
 - [x] Tests: 12 frontend unit tests, 9 backend xUnit tests
 - [x] Dockerfiles for web (nginx static + SPA fallback) and API
       (multi-stage .NET, non-root runtime), `docker-compose.yml`
-- [x] CI workflow (`.github/workflows/ci.yml`): web test+build and
-      `dotnet test` on every push and pull request
+- [x] CI workflow written (`.github/workflows/ci.yml`): web test+build
+      and `dotnet test` on every push and pull request. Note: the
+      automation that published this repo lacks GitHub's workflow
+      permission, so add that one file manually (GitHub web UI or
+      `git push`) to activate CI.
 
 ### Operator steps to actually deploy
 

@@ -1,0 +1,45 @@
+name: Publish packages
+on:
+  release:
+    types: [published]
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: "@czerny-systems"
+      - name: Install and build shared contracts
+        working-directory: packages/shared
+        run: |
+          npm install
+          npm run build
+      - name: Publish @czerny-systems/northstar-shared
+        working-directory: packages/shared
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  publish-nuget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build and test API
+        run: |
+          dotnet build apps/api/Northstar.Api -c Release
+          dotnet test apps/api/Northstar.Api.Tests -c Release
+      - name: Pack NuGet package
+        run: dotnet pack apps/api/Northstar.Api -c Release -o artifacts
+      - name: Publish CzernySystems.Northstar.Api
+        run: dotnet nuget push "artifacts/*.nupkg" --source https://nuget.pkg.github.com/Czerny-Systems/index.json --api-key "${{ secrets.GITHUB_TOKEN }}" --skip-duplicate

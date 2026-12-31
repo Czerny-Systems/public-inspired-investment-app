@@ -75,3 +75,17 @@ export function applyOrder(
     holdings: holdings.filter((h) => h.shares > 0.000001),
   };
 }
+
+/** Case-insensitive catalog search across symbol, name, and kind. */
+export function searchAssets(assets: Asset[], query: string): Asset[] {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return assets;
+  return assets.filter((a) =>
+    `${a.symbol} ${a.name} ${a.kind}`.toLowerCase().includes(needle));
+}
+
+/** Parses a user-typed dollar amount; NaN for anything unusable. */
+export function parseAmount(raw: string): number {
+  const cleaned = raw.replace(/[$,\s]/g, "");
+  return cleaned === "" ? NaN : Number(cleaned);
+}

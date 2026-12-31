@@ -1,11 +1,12 @@
 // Purpose: Northstar Invest single-page app. Views: Home feed, Portfolio,
 // Discover/search, Watchlist, Profile, plus asset detail with a simulated
 // fractional buy/sell flow. All market data is simulated and labelled.
-// Deep links for demos/screenshots: ?view=portfolio, ?asset=NOVA.
+// Black liquid glass theme. Deep links: ?view=portfolio, ?asset=NOVA;
+// navigation keeps the URL in sync so every view is shareable.
 import { useEffect, useMemo, useState } from "react";
 import type { Asset, Portfolio } from "../../../packages/shared/src/index";
 import { FEED } from "./data";
-import { allocation, applyOrder, holdingValue, money, pct, portfolioValue, validateOrder } from "./lib";
+import { allocation, applyOrder, holdingValue, money, pct, portfolioValue, searchAssets, validateOrder } from "./lib";
 import { loadState, submitOrder, toggleWatchlist, type AppState } from "./api";
 
 type View = "home" | "portfolio" | "discover" | "watchlist" | "profile";
@@ -19,7 +20,7 @@ function Sparkline({ points, up }: { points: number[]; up: boolean }) {
   return (
     <svg viewBox="0 0 100 40" className="spark" aria-hidden="true">
       <polyline points={path} fill="none" strokeWidth="2.5"
-        stroke={up ? "#0a7d4f" : "#c0392b"} strokeLinejoin="round" />
+        stroke={up ? "#3ddc97" : "#ff7a72"} strokeLinejoin="round" />
     </svg>
   );
 }
@@ -32,8 +33,8 @@ function BigChart({ points }: { points: number[] }) {
   return (
     <svg viewBox="0 0 640 210" className="bigchart" role="img"
       aria-label="Simulated price history chart">
-      <polygon points={`0,210 ${line} 640,210`} fill="rgba(10,125,79,.12)" />
-      <polyline points={line} fill="none" stroke="#0a7d4f" strokeWidth="3" strokeLinejoin="round" />
+      <polygon points={`0,210 ${line} 640,210`} fill="rgba(61,220,151,.14)" />
+      <polyline points={line} fill="none" stroke="#3ddc97" strokeWidth="3" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -50,13 +51,48 @@ export default function App() {
 
   useEffect(() => { loadState().then(setState); }, []);
 
+  // Keep the URL in sync with navigation so views are deep-linkable,
+  // and honour browser back/forward.
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (selected) next.set("asset", selected);
+    else if (view !== "home") next.set("view", view);
+    const qs = next.toString();
+    history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+    document.title = selected
+      ? `${selected} (simulated) — Northstar Invest`
+      : `${view[0].toUpperCase() + view.slice(1)} — Northstar Invest`;
+  }, [view, selected]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const q = new URLSearchParams(location.search);
+      setSelected(q.get("asset"));
+      const v = q.get("view") as View;
+      if (VIEWS.includes(v)) setView(v);
+    };
+    addEventListener("popstate", onPop);
+    return () => removeEventListener("popstate", onPop);
+  }, []);
+
   const assets = state?.assets ?? [];
   const portfolio: Portfolio = state?.portfolio ?? { cash: 0, holdings: [] };
   const watchlist = state?.watchlist ?? [];
   const total = useMemo(() => portfolioValue(portfolio, assets), [portfolio, assets]);
   const selectedAsset = assets.find((a) => a.symbol === selected) ?? null;
 
-  if (!state) return <main className="shell"><p className="muted">Loading simulated market…</p></main>;
+  if (!state) return (
+    <div className="shell">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="topbar">
+        <div className="brand"><span className="logo" aria-hidden="true">✦</span> Northstar Invest</div>
+        <span className="badge">Simulated practice · no real money</span>
+      </header>
+      <main id="main" className="skeleton" aria-busy="true" aria-label="Loading simulated market">
+        <section className="card" /><section className="card" /><section className="card" />
+      </main>
+    </div>
+  );
 
   const openAsset = (symbol: string) => { setSelected(symbol); setNotice(null); };
 
@@ -84,8 +120,9 @@ export default function App() {
 
   return (
     <div className="shell">
+      <a className="skip-link" href="#main">Skip to content</a>
       <header className="topbar">
-        <div className="brand"><span className="logo">✦</span> Northstar Invest</div>
+        <div className="brand"><span className="logo" aria-hidden="true">✦</span> Northstar Invest</div>
         <span className="badge">Simulated practice · no real money</span>
         <span className="badge subtle">
           {state.source === "api" ? "Connected to C# API" : "Demo data (API offline)"}
@@ -94,7 +131,8 @@ export default function App() {
 
       <nav className="tabs" aria-label="Primary">
         {VIEWS.map((v) => (
-          <button key={v} className={view === v && !selectedAsset ? "tab active" : "tab"}
+          <button key={v} aria-current={view === v && !selectedAsset ? "page" : undefined}
+            className={view === v && !selectedAsset ? "tab active" : "tab"}
             onClick={() => { setView(v); setSelected(null); }}>
             {v[0].toUpperCase() + v.slice(1)}
           </button>
@@ -111,7 +149,7 @@ export default function App() {
           onTraded={(next, message) => { setState({ ...state, portfolio: next }); setNotice(message); }}
           source={state.source} />
       ) : view === "home" ? (
-        <main>
+        <main id="main">
           <section className="hero card">
             <p className="muted">Portfolio value (simulated)</p>
             <h1>{money(total)}</h1>
@@ -135,7 +173,7 @@ export default function App() {
           </section>
         </main>
       ) : view === "portfolio" ? (
-        <main>
+        <main id="main">
           <section className="card">
             <p className="muted">Total value (simulated)</p>
             <h1>{money(total)}</h1>
@@ -151,6 +189,13 @@ export default function App() {
           </section>
           <h2>Holdings</h2>
           <section className="card list">
+            {portfolio.holdings.length === 0 && (
+              <div className="empty">
+                <strong>No holdings yet.</strong>
+                <p className="muted">Your simulated cash is ready when you are.</p>
+                <button className="primary" onClick={() => setView("discover")}>Discover assets</button>
+              </div>
+            )}
             {portfolio.holdings.map((holding) => {
               const asset = assets.find((a) => a.symbol === holding.symbol)!;
               const gain = (asset.price - holding.averageCost) / holding.averageCost * 100;
@@ -171,27 +216,44 @@ export default function App() {
           </section>
         </main>
       ) : view === "discover" ? (
-        <main>
+        <main id="main">
           <h1>Discover</h1>
-          <input className="search" placeholder="Search simulated assets by name or symbol…"
-            value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search assets" />
-          <section className="card list">
-            {assets.filter((a) =>
-              `${a.symbol} ${a.name} ${a.kind}`.toLowerCase().includes(query.toLowerCase()))
-              .map(assetRow)}
-          </section>
+          <label className="muted small" htmlFor="asset-search">Search the simulated catalog</label>
+          <input id="asset-search" className="search" type="search"
+            placeholder="Search simulated assets by name or symbol…"
+            value={query} onChange={(e) => setQuery(e.target.value)} />
+          {(() => {
+            const results = searchAssets(assets, query);
+            return results.length ? (
+              <section className="card list" aria-label={`${results.length} simulated assets`}>
+                {results.map(assetRow)}
+              </section>
+            ) : (
+              <section className="card empty">
+                <strong>No simulated assets match “{query}”.</strong>
+                <p className="muted">Try a symbol like NOVA, or a kind like etf.</p>
+                <button onClick={() => setQuery("")}>Clear search</button>
+              </section>
+            );
+          })()}
         </main>
       ) : view === "watchlist" ? (
-        <main>
+        <main id="main">
           <h1>Watchlist</h1>
           <p className="muted">Assets you are researching before any simulated order.</p>
           <section className="card list">
             {assets.filter((a) => watchlist.includes(a.symbol)).map(assetRow)}
-            {watchlist.length === 0 && <p className="muted pad">Nothing watched yet. Star an asset from its detail page.</p>}
+            {watchlist.length === 0 && (
+              <div className="empty">
+                <strong>Nothing watched yet.</strong>
+                <p className="muted">Star an asset from its detail page and it will wait for you here.</p>
+                <button className="primary" onClick={() => setView("discover")}>Discover assets</button>
+              </div>
+            )}
           </section>
         </main>
       ) : (
-        <main>
+        <main id="main">
           <section className="card profile">
             <span className="avatar big">JC</span>
             <h1>Practice Investor</h1>
@@ -226,13 +288,20 @@ function AssetDetail({ asset, portfolio, watched, onWatch, onBack, onTraded, sou
   const [amount, setAmount] = useState("50");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const held = portfolio.holdings.find((h) => h.symbol === asset.symbol);
   const amountUsd = Number(amount);
   const estShares = amountUsd > 0 ? amountUsd / asset.price : 0;
 
+  const review = () => {
+    const check = validateOrder(side, amountUsd, portfolio, asset);
+    if (!check.ok) { setError(check.error); setConfirming(false); return; }
+    setError(null); setConfirming(true);
+  };
+
   const trade = async () => {
     const check = validateOrder(side, amountUsd, portfolio, asset);
-    if (!check.ok) { setError(check.error); return; }
+    if (!check.ok) { setError(check.error); setConfirming(false); return; }
     setBusy(true); setError(null);
     const idempotencyKey = crypto.randomUUID();
     try {
@@ -246,11 +315,11 @@ function AssetDetail({ asset, portfolio, watched, onWatch, onBack, onTraded, sou
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Order failed.");
-    } finally { setBusy(false); }
+    } finally { setBusy(false); setConfirming(false); }
   };
 
   return (
-    <main>
+    <main id="main">
       <button className="back" onClick={onBack}>← Back</button>
       <section className="card">
         <div className="detail-head">
@@ -274,20 +343,49 @@ function AssetDetail({ asset, portfolio, watched, onWatch, onBack, onTraded, sou
 
       <section className="card trade" aria-label="Simulated trade">
         <div className="segmented">
-          <button className={side === "buy" ? "active" : ""} onClick={() => setSide("buy")}>Buy</button>
-          <button className={side === "sell" ? "active" : ""} onClick={() => setSide("sell")}>Sell</button>
+          <button aria-pressed={side === "buy"} className={side === "buy" ? "active" : ""}
+            onClick={() => { setSide("buy"); setConfirming(false); }}>Buy</button>
+          <button aria-pressed={side === "sell"} className={side === "sell" ? "active" : ""}
+            onClick={() => { setSide("sell"); setConfirming(false); }}>Sell</button>
         </div>
-        <label>
+        <label htmlFor="trade-amount">
           Amount (USD, fractional)
-          <input inputMode="decimal" value={amount}
-            onChange={(e) => setAmount(e.target.value)} aria-label="Amount in USD" />
+          <input id="trade-amount" inputMode="decimal" value={amount}
+            aria-invalid={error ? true : undefined}
+            aria-describedby="trade-estimate trade-error"
+            onChange={(e) => { setAmount(e.target.value); setConfirming(false); }} />
         </label>
-        <p className="muted">Estimated {estShares.toFixed(4)} shares at the simulated price.
+        <div className="chips" aria-label="Quick amounts">
+          {[10, 25, 50, 100].map((quick) => (
+            <button key={quick} type="button" className="chip"
+              onClick={() => { setAmount(String(quick)); setConfirming(false); }}>
+              ${quick}
+            </button>
+          ))}
+        </div>
+        <p className="muted" id="trade-estimate">Estimated {estShares.toFixed(4)} shares at the simulated price.
           Cash available: {money(portfolio.cash)}.</p>
-        {error && <p className="error" role="alert">{error}</p>}
-        <button className="primary wide" disabled={busy} onClick={trade}>
-          {busy ? "Submitting…" : `Review simulated ${side}`}
-        </button>
+        {error && <p className="error" id="trade-error" role="alert">{error}</p>}
+        {confirming ? (
+          <>
+            <p className="confirm-summary" role="status">
+              Confirm simulated {side}: <strong>{money(amountUsd)}</strong> of{" "}
+              <strong>{asset.symbol}</strong> ≈ {estShares.toFixed(4)} shares at{" "}
+              {money(asset.price)}. No real money moves.
+            </p>
+            <button className="primary wide" disabled={busy} onClick={trade}>
+              {busy ? "Submitting…" : `Confirm simulated ${side}`}
+            </button>
+            <button className="wide" disabled={busy} onClick={() => setConfirming(false)}
+              style={{ marginTop: 10 }}>
+              Back to edit
+            </button>
+          </>
+        ) : (
+          <button className="primary wide" disabled={busy} onClick={review}>
+            Review simulated {side}
+          </button>
+        )}
         <p className="muted small">Orders carry an idempotency key, so a retried submit
           cannot fill twice. Nothing here touches real money.</p>
       </section>

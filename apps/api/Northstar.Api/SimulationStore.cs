@@ -9,6 +9,9 @@ namespace Northstar.Api;
 
 public sealed class SimulationStore
 {
+    /// <summary>Simulated per-order ceiling; a practice guardrail, not a market rule.</summary>
+    public const decimal MaxOrderUsd = 100_000m;
+
     private readonly object _gate = new();
     private readonly List<Asset> _assets = SeedAssets();
     private readonly List<Holding> _holdings = new()
@@ -55,11 +58,15 @@ public sealed class SimulationStore
     {
         if (_ordersByKey.TryGetValue(key, out var existing)) return (existing, null);
 
+        if (string.IsNullOrWhiteSpace(request.Symbol))
+            return (null, "Symbol is required.");
         var asset = Find(request.Symbol);
         if (asset is null) return (null, $"Unknown simulated asset '{request.Symbol}'.");
-        var side = request.Side.ToLowerInvariant();
+        var side = string.IsNullOrWhiteSpace(request.Side) ? string.Empty : request.Side.ToLowerInvariant();
         if (side is not ("buy" or "sell")) return (null, "Side must be 'buy' or 'sell'.");
         if (request.AmountUsd <= 0) return (null, "Amount must be greater than $0.");
+        if (request.AmountUsd > MaxOrderUsd)
+            return (null, $"Amount exceeds the simulated per-order limit of ${MaxOrderUsd:N0}.");
 
         lock (_gate)
         {

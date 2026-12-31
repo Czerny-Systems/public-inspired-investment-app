@@ -1,11 +1,16 @@
 # Northstar Invest
 
-A simulated investing practice app: clean modern fintech UI, a social-style
-feed, portfolio and allocation views, asset detail pages with charts,
-watchlists, discovery/search, and a fractional buy/sell flow validated by
-a real backend.
+A simulated investing practice app in a **black liquid glass** theme:
+deep black canvas, translucent glass panels with backdrop blur, hairline
+borders and top-edge highlights. Social-style feed, portfolio and
+allocation views, asset detail pages with charts, watchlists,
+discovery/search, and a fractional buy/sell flow validated by a real
+backend.
 
-**React + TypeScript frontend. C# ASP.NET Core backend. Simulated data only.**
+**React + TypeScript frontend. C# ASP.NET Core backend. Simulated data
+only. Production-ready within that honest scope** (see
+[Production readiness](#production-readiness) for exactly what that
+means and what it does not).
 
 > **Inspired-by disclaimer.** Northstar Invest is an original design study
 > inspired by the clean design language of modern investing apps such as
@@ -21,7 +26,8 @@ transactions, idempotency, and testing discipline.
 
 ## Demo
 
-Animated walkthrough of the simulated demo (15 seconds, loops):
+Animated walkthrough of the simulated demo in the black liquid glass
+theme (15 seconds, loops):
 
 ![Northstar Invest demo walkthrough](docs/demo/demo.svg)
 
@@ -32,8 +38,9 @@ captured headlessly from the production build, with captions.
 
 ## Screenshots
 
-Real screenshots of the built frontend running in demo mode (the header
-badge says so honestly when the API is offline).
+Real screenshots of the built frontend in the black liquid glass theme,
+running in demo mode (the header badge says so honestly when the API is
+offline). Captured headlessly from the production build, not mockups.
 
 | Home feed | Portfolio |
 | --- | --- |
@@ -70,8 +77,19 @@ badge says so honestly when the API is offline).
 - **Honest states.** If the API is unreachable the UI says "Demo data
   (API offline)" and trades are labelled demo fills. It never pretends
   demo data came from the backend.
-- **Deep links** for demos: `?view=portfolio`, `?view=discover`,
-  `?view=watchlist`, `?view=profile`, `?asset=NOVA`.
+- **Deep links** for every view: `?view=portfolio`, `?view=discover`,
+  `?view=watchlist`, `?view=profile`, `?asset=NOVA`. Navigation keeps the
+  URL in sync and honours browser back/forward.
+- **Black liquid glass theme** across every screen: sticky glass topbar
+  and tab bar, glass cards and inputs, ambient aurora glows on pure
+  black, mint accent, accessible contrast, mobile-first responsive,
+  reduced-motion support.
+- **Production states**: loading skeletons, empty states with a next
+  action, inline form validation with `aria-invalid`/`aria-describedby`,
+  a two-step review-and-confirm trade flow with quick-amount chips,
+  skip-to-content link, visible focus rings, labelled controls.
+- **Env-based API config**: `VITE_API_BASE` points the frontend at the
+  deployed API; requests time out after 8 seconds instead of hanging.
 
 ## Architecture
 
@@ -92,7 +110,11 @@ SimulationStore (in-memory simulated market, backend defines truth)
   store interface without changing validation or idempotency rules.
 - Shared TypeScript contracts live in `packages/shared` and are mirrored
   by the C# records in `Models.cs`.
-- No secrets anywhere. No environment variables are required.
+- Backend production shape: problem-details errors, config-driven CORS,
+  fixed-window rate limiting, health checks (`/health` and
+  `/api/v1/health`), OpenAPI/Swagger (on in Development, config-gated
+  elsewhere), security headers, structured logging, per-order ceiling.
+- No secrets anywhere. Configuration is appsettings + environment only.
 
 ## API endpoints
 
@@ -154,18 +176,82 @@ npm run preview
 
 ## Tests
 
-Frontend unit tests (portfolio math, allocation, order validation):
+Frontend unit tests, 12 tests (portfolio math, allocation, order
+validation edges, search, formatting/parsing, sell-to-empty):
 
 ```bash
 cd apps/web
 npm test
 ```
 
-Backend tests (catalog, over-cash rejection, idempotency fill-once):
+Backend tests, 9 tests (catalog, health, unknown-asset 404 problem
+details, watchlist round-trip, over-cash and over-held rejection,
+invalid side/amount, idempotency fill-once, portfolio shape):
 
 ```bash
 dotnet test apps/api/Northstar.Api.Tests
 ```
+
+## Production readiness
+
+This is production-ready **as a simulated-data design study**: it can be
+built, containerised, deployed, health-checked, and operated. It is
+**not** a brokerage and must never take real money or real orders.
+Real trading would require broker-dealer licensing or a licensed
+partner, KYC/AML identity verification, and market-data licenses. That
+is explicitly out of scope.
+
+### Done in this repo
+
+- [x] Frontend production build clean (`tsc -b && vite build`), meta
+      tags, Open Graph, favicon, `theme-color`, noscript message
+- [x] Loading, empty, and error states; form validation; accessibility
+      basics (labels, focus, aria, skip link, reduced motion)
+- [x] Env-based API base URL (`VITE_API_BASE`), request timeouts
+- [x] Backend: versioned `/api/v1`, validation, idempotent orders,
+      problem-details errors, config-driven CORS, rate limiting,
+      health endpoints, OpenAPI/Swagger, security headers, logging
+- [x] Tests: 12 frontend unit tests, 9 backend xUnit tests
+- [x] Dockerfiles for web (nginx static + SPA fallback) and API
+      (multi-stage .NET, non-root runtime), `docker-compose.yml`
+- [x] CI workflow (`.github/workflows/ci.yml`): web test+build and
+      `dotnet test` on every push and pull request
+
+### Operator steps to actually deploy
+
+- [ ] Pick hosts (any static host or container platform for the web
+      app; any container host for the API), set a domain, terminate TLS
+- [ ] Set `VITE_API_BASE` at web build time to the public API origin
+- [ ] Set the API's allowed CORS origin to the real frontend origin
+      (`Cors__AllowedOrigins__0=https://your-frontend.example`)
+- [ ] Keep Swagger off in production unless you mean to publish it
+- [ ] Add monitoring/alerting on `/health`, log aggregation, backups
+      once persistence exists
+- [ ] Before any real users: authentication, per-user data isolation,
+      PostgreSQL persistence with migrations, privacy/terms pages
+
+### Environment variables
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `VITE_API_BASE` | web build | Public API origin; empty locally (Vite proxies `/api`) |
+| `ASPNETCORE_ENVIRONMENT` | API runtime | `Production` when deployed |
+| `ASPNETCORE_URLS` | API runtime | Listen URL, e.g. `http://+:8080` in the container |
+| `Cors__AllowedOrigins__0` | API runtime | Frontend origin allowed to call the API |
+| `Swagger__Enabled` | API runtime | `true` only if you want public OpenAPI docs |
+| `RateLimit__PermitLimit` | API runtime | Requests per minute per client (default 300) |
+
+### Deploy with Docker Compose
+
+```bash
+docker compose up --build
+# Web: http://localhost:8081
+# API: http://localhost:5080/api/v1/health
+```
+
+For a public deployment, put a TLS-terminating reverse proxy in front,
+rebuild the web image with your real `VITE_API_BASE`, and set the API
+CORS origin to your real frontend origin.
 
 ## Folder structure
 
@@ -174,10 +260,17 @@ public-inspired-investment-app/
 ├── README.md
 ├── LICENSE
 ├── package.json                  # root convenience scripts
+├── docker-compose.yml            # web + API stack
+├── .dockerignore
 ├── .gitignore
+├── .github/workflows/ci.yml      # web test/build + dotnet test
 ├── apps/
 │   ├── web/                      # React + Vite + TypeScript frontend
-│   │   ├── index.html
+│   │   ├── index.html            # meta tags, Open Graph, favicon
+│   │   ├── public/favicon.svg
+│   │   ├── .env.example          # VITE_API_BASE documentation
+│   │   ├── Dockerfile            # build + nginx static serving
+│   │   ├── nginx.conf            # SPA fallback + security headers
 │   │   ├── package.json
 │   │   ├── package-lock.json
 │   │   ├── tsconfig.json
@@ -190,15 +283,18 @@ public-inspired-investment-app/
 │   │       ├── data.ts           # deterministic simulated catalog (demo)
 │   │       ├── lib.ts            # money/portfolio math, order validation
 │   │       ├── lib.test.ts       # Vitest unit tests
-│   │       ├── styles.css        # original Northstar styling
+│   │       ├── styles.css        # black liquid glass theme
 │   │       └── vite-env.d.ts
 │   └── api/                      # C# ASP.NET Core backend
+│       ├── Dockerfile            # multi-stage, non-root runtime
 │       ├── Northstar.Api/
 │       │   ├── Northstar.Api.csproj
-│       │   ├── Program.cs        # versioned minimal API endpoints
+│       │   ├── Program.cs        # versioned API, CORS, rate limit,
+│       │   │                     # health, Swagger, problem details
 │       │   ├── Models.cs         # API contracts (records)
 │       │   ├── SimulationStore.cs# simulated market, validation, idempotency
-│       │   └── appsettings.json
+│       │   ├── appsettings.json
+│       │   └── appsettings.Production.json
 │       └── Northstar.Api.Tests/
 │           ├── Northstar.Api.Tests.csproj
 │           └── OrderTests.cs     # xUnit + WebApplicationFactory tests
@@ -234,7 +330,7 @@ public-inspired-investment-app/
 - Authentication and per-user portfolios.
 - Mobile app in the same monorepo sharing `packages/shared`.
 - Recurring simulated investments and goal buckets.
-- Accessibility pass and dark theme.
+- Deeper accessibility audit with screen-reader testing.
 
 ## License
 

@@ -11,10 +11,23 @@ export interface AppState {
   source: "api" | "demo";
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE ?? "";
+// Production: set VITE_API_BASE to the deployed API origin (see
+// .env.example). Local dev leaves it empty and Vite proxies /api.
+const API_BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
+const REQUEST_TIMEOUT_MS = 8000;
+
+async function fetchWithTimeout(path: string, init?: RequestInit): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    return await fetch(`${API_BASE}${path}`, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`);
+  const res = await fetchWithTimeout(path);
   if (!res.ok) throw new Error(`API ${path} returned ${res.status}`);
   return (await res.json()) as T;
 }
@@ -38,7 +51,7 @@ export async function loadState(): Promise<AppState> {
 }
 
 export async function submitOrder(order: OrderRequest): Promise<OrderResult> {
-  const res = await fetch(`${API_BASE}/api/v1/orders`, {
+  const res = await fetchWithTimeout("/api/v1/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Idempotency-Key": order.idempotencyKey },
     body: JSON.stringify(order),
@@ -51,7 +64,7 @@ export async function submitOrder(order: OrderRequest): Promise<OrderResult> {
 }
 
 export async function toggleWatchlist(symbol: string, watched: boolean): Promise<void> {
-  await fetch(`${API_BASE}/api/v1/watchlist/${symbol}`, {
+  await fetchWithTimeout(`/api/v1/watchlist/${symbol}`, {
     method: watched ? "PUT" : "DELETE",
   }).catch(() => undefined); // demo mode keeps watchlist in local state
 }

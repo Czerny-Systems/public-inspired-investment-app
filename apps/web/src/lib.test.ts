@@ -36,3 +36,49 @@ describe("applyOrder", () => {
     expect(portfolioValue(after, SIMULATED_ASSETS)).toBeCloseTo(before, 4);
   });
 });
+
+import { money, parseAmount, pct, searchAssets } from "./lib";
+
+describe("search", () => {
+  it("matches symbol, name, and kind case-insensitively", () => {
+    expect(searchAssets(SIMULATED_ASSETS, "nova").map((a) => a.symbol)).toEqual(["NOVA"]);
+    expect(searchAssets(SIMULATED_ASSETS, "ETF").length).toBeGreaterThan(0);
+    expect(searchAssets(SIMULATED_ASSETS, "  ")).toHaveLength(SIMULATED_ASSETS.length);
+    expect(searchAssets(SIMULATED_ASSETS, "no-such-asset")).toEqual([]);
+  });
+});
+
+describe("formatting and parsing", () => {
+  it("formats money and signed percent", () => {
+    expect(money(1250)).toBe("$1,250.00");
+    expect(pct(1.5)).toBe("+1.50%");
+    expect(pct(-2)).toBe("-2.00%");
+  });
+  it("parses typed dollar amounts and rejects junk", () => {
+    expect(parseAmount("$1,250.50")).toBe(1250.5);
+    expect(parseAmount("")).toBeNaN();
+    expect(parseAmount("abc")).toBeNaN();
+  });
+});
+
+describe("order validation edges", () => {
+  it("rejects zero, negative, and NaN amounts", () => {
+    expect(validateOrder("buy", 0, DEMO_PORTFOLIO, nova).ok).toBe(false);
+    expect(validateOrder("buy", -5, DEMO_PORTFOLIO, nova).ok).toBe(false);
+    expect(validateOrder("buy", NaN, DEMO_PORTFOLIO, nova).ok).toBe(false);
+  });
+  it("rejects selling an asset not held", () => {
+    const unheld = SIMULATED_ASSETS.find((a) => a.symbol === "ORBT")!;
+    expect(validateOrder("sell", 10, DEMO_PORTFOLIO, unheld).ok).toBe(false);
+  });
+});
+
+describe("applyOrder sell", () => {
+  it("selling returns cash and removes an emptied holding", () => {
+    const held = DEMO_PORTFOLIO.holdings.find((h) => h.symbol === "NOVA")!;
+    const fullValue = held.shares * nova.price;
+    const after = applyOrder(DEMO_PORTFOLIO, nova, "sell", fullValue);
+    expect(after.cash).toBeCloseTo(DEMO_PORTFOLIO.cash + fullValue, 4);
+    expect(after.holdings.find((h) => h.symbol === "NOVA")).toBeUndefined();
+  });
+});

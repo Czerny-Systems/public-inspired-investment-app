@@ -24,6 +24,15 @@
   <ItemGroup>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.8.1" />
   </ItemGroup>
+  <!-- Retired legacy stubs from the first flat layout; the real types live
+       in Domain/DomainModels.cs and Data/SimulationStore.cs. Excluded so
+       no duplicate definition can ever shadow the single source of truth. -->
+  <ItemGroup>
+    <Compile Remove="Models.cs" />
+    <Compile Remove="SimulationStore.cs" />
+    <None Include="Models.cs" />
+    <None Include="SimulationStore.cs" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="../../../README.md" Pack="true" PackagePath="\" />
   </ItemGroup>

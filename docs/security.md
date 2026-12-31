@@ -17,7 +17,7 @@ Assets worth protecting, in order:
 1. **Visitor trust.** Nobody should leave believing they traded, invested,
    or earned anything real. This is protected by labelling, not by
    cryptography: simulated badges, `mode: "simulated"`,
-   `filled-simulated` order status, fictional company names, and copy
+   `filled-simulated` order status, demo company names, and copy
    that says no real money moves.
 2. **The host.** A public demo should not become someone else's compute,
    spam relay, or foothold. Protected by rate limiting, a non-root
@@ -153,7 +153,7 @@ abuse controls once user-generated content exists.
 
 The app collects nothing about real people: no accounts, no analytics,
 no cookies, no tracking pixels, no third-party requests. The profile
-email is a fictional `.example` address. Feed posts and preferences
+email is a sample `.example` address. Feed posts and preferences
 typed into a shared demo are visible to anyone who can reach that demo
 and vanish on restart; do not type anything personal into one. The only outbound link is to
 <https://www.czernysystems.com>. Server logs record simulated order

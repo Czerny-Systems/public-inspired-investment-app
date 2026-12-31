@@ -22,7 +22,7 @@ export function CommunityPage() {
   return (
     <div className="page">
       <h1>Community</h1>
-      <p className="muted">A simulated practice feed. People and posts are fictional or your own local practice notes — nothing leaves this device except a quiet sync to the practice API.</p>
+      <p className="muted">A simulated practice feed. People and posts are sample data or your own local practice notes — nothing leaves this device except a quiet sync to the practice API.</p>
       <GlassCard strong style={{ marginTop: "1rem" }}>
         <div className="field" style={{ margin: 0 }}>
           <label htmlFor="composer">Share a practice note (simulated feed)</label>

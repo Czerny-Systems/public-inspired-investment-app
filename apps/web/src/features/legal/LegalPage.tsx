@@ -9,7 +9,7 @@ const DOCS: Record<string, { title: string; intro: string; sections: [string, st
     title: "Terms of use",
     intro: "Northstar Invest is a simulated investing practice application by Czerny Systems. By using it you agree to these plain-language terms.",
     sections: [
-      ["Simulation only", "All companies, tickers, prices, balances, orders, posts, and people in Northstar Invest are fictional or simulated. The app does not buy, sell, or hold any real security, and no real money moves through it."],
+      ["Simulation only", "All companies, tickers, prices, balances, orders, posts, and people in Northstar Invest are sample data or simulated. The app does not buy, sell, or hold any real security, and no real money moves through it."],
       ["Not financial advice", "Educational content is general information about investing concepts. It is not personalized financial, tax, or legal advice, and simulated results do not predict real market outcomes."],
       ["Your practice data", "Watchlists, simulated orders, schedules, alerts, posts, and preferences are stored on your device and may sync to the practice API when it is reachable. You can reset them at any time in Profile."],
       ["Acceptable use", "Do not present simulated data from this app as real market data, real performance, or a real brokerage account. Do not attempt to disrupt the practice API or other users' practice data."],
@@ -33,7 +33,7 @@ const DOCS: Record<string, { title: string; intro: string; sections: [string, st
     sections: [
       ["Simulated results are not real results", "Simulated prices are generated data. They do not include real market liquidity, spreads, slippage, fees, taxes, or the emotional pressure of real losses. A strategy that looks good here may fail with real money."],
       ["Real investing involves risk", "Real securities can lose value, including the entire amount invested. Past performance, real or simulated, does not guarantee future results."],
-      ["Fictional assets", "Tickers such as NOVA, MKTX, and COIN in this app are fictional practice assets. Any resemblance to a real security is a naming coincidence, not a recommendation."],
+      ["Sample assets", "Tickers such as NOVA, MKTX, and COIN in this app are sample practice assets. Any resemblance to a real security is a naming coincidence, not a recommendation."],
       ["Education, not advice", "Learn content explains concepts in general terms. Decisions with real money deserve advice from a licensed professional who knows your situation, goals, and time horizon."],
       ["Practice with intent", "Use the simulation to rehearse process: sizing, reviewing before confirming, diversifying, and writing down why. Those habits transfer. Simulated numbers do not."],
     ],

@@ -4,7 +4,7 @@
 
 ![Northstar Invest on phones — real captures composited into phone frames](docs/screenshots/hero-phones.svg)
 
-> **Simulated data. No real money.** Northstar Invest is an original, Public-inspired design and engineering study by [Czerny Systems](https://www.czernysystems.com). Every company, price, balance, and post is fictional and labelled simulated. It is not a brokerage and cannot trade real securities. See [Honesty, scope, and the licensing gate](#18-honesty-scope-and-the-licensing-gate).
+> **Simulated data. No real money.** Northstar Invest is an original, Public-inspired design and engineering study by [Czerny Systems](https://www.czernysystems.com). Every company, price, balance, and post is sample data, labelled simulated. It is not a brokerage and cannot trade real securities. See [Honesty, scope, and the licensing gate](#18-honesty-scope-and-the-licensing-gate).
 
 [![Frontend tests](https://img.shields.io/badge/frontend%20tests-53%20passing-brightgreen)](#13-testing)
 [![Backend tests](https://img.shields.io/badge/backend%20tests-35%20xUnit-blue)](#13-testing)
@@ -430,7 +430,7 @@ Errors are RFC 9457 problem details. Full reference with examples: [docs/api-ref
 
 ## 12. Data model and simulated market
 
-- 17 fictional assets with deterministic, seeded price history (same seed → same series, so tests and screenshots are reproducible).
+- 17 sample assets with deterministic, seeded price history (same seed → same series, so tests and screenshots are reproducible).
 - One shared practice account: seeded cash, holdings, two watchlists, a recurring plan, an alert, notifications, six labelled simulated community posts, eight learn articles, and a glossary.
 - Orders validate against backend cash/holdings truth, respect configured minimum/ceiling, and are idempotent by key.
 - Every payload that describes simulated state says so (`isSimulated`), and the UI repeats that label on every surface.
@@ -467,7 +467,7 @@ Measured, not invented: production JS ≈248 kB (76 kB gzip), CSS ≈16 kB (4.4 
 
 ## 18. Honesty, scope, and the licensing gate
 
-- **Simulated everything.** Companies, prices, balances, posts, and people are fictional. No invented users, returns, ratings, or testimonials — anywhere.
+- **Simulated everything.** Companies, prices, balances, posts, and people are sample data. No invented users, returns, ratings, or testimonials — anywhere.
 - **Not a brokerage.** Real trading requires broker-dealer licensing or a licensed partner, KYC/AML, market-data licenses, custody, and compliance. That gate is explicit in [docs/roadmap.md](docs/roadmap.md) and [docs/security.md](docs/security.md).
 - **Inspired by, not copied.** Original name, branding, copy, and screens. No third-party trademarks or proprietary content.
 - **Complete minus licensing and money.** Everything else — product surface, API, tests, deployment, docs — is built as if it were real, because the engineering discipline is the point.

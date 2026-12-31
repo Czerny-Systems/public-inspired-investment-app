@@ -33,7 +33,7 @@ export function AppShell({ current, navigate, children }: {
             <a href="#/legal/risk">Risk disclosure</a><a href="#/help">Help &amp; FAQ</a><a href="#/learn">Learn</a>
           </nav>
           <p>Northstar Invest by Czerny Systems is a simulated investing practice app.
-            All companies, prices, balances, and posts are fictional/simulated. No real money moves,
+            All companies, prices, balances, and posts are sample/simulated. No real money moves,
             nothing here is financial advice. <a href="https://www.czernysystems.com">www.czernysystems.com</a></p>
         </footer>
       </div>

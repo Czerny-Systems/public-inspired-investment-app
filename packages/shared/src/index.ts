@@ -1,6 +1,6 @@
 // Purpose: shared simulated-market contracts used by the web app and
 // mirrored by the C# API DTOs (apps/api/Northstar.Api/Dtos/Dtos.cs).
-// All companies, prices, posts, and balances are fictional practice
+// All companies, prices, posts, and balances are sample data practice
 // data. Nothing here connects to a real broker or real money.
 
 export const API_BASE_PATH = "/api/v1" as const;

@@ -20,12 +20,12 @@ enforced so it cannot erode quietly.
 
 ## Decision
 
-All market and account data is fictional and simulated, and the
+All market and account data is sample data and simulated, and the
 simulation is labelled at every surface where a person or a program
 could misread it:
 
 - Companies are invented (Nova Semiconductor, Atlas Cloud Systems,
-  Comet Coin, and peers) and their descriptions say they are fictional.
+  Comet Coin, and peers) and their descriptions say they are sample data.
 - Prices come from a deterministic simulated walk, seeded identically
   in the backend and in demo mode. No real market data is fetched,
   scraped, or approximated from a real feed.
@@ -68,7 +68,7 @@ Negative and accepted:
   alerts and recurring investments until the simulated tick phase.
   Those features are sequenced after ticks in the roadmap rather than
   faked against static prices.
-- The catalog is small and fictional, so discovery and search cannot
+- The catalog is small and sample, so discovery and search cannot
   be evaluated at real-market scale.
 - Labelling occupies UI space a real product would spend elsewhere.
   That cost is the price of the study being publishable, and it is

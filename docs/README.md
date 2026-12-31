@@ -6,7 +6,7 @@ engineering study inspired by the clean design language of modern investing
 apps. It is **not a brokerage**, is not affiliated with or endorsed by Public
 or any other brokerage, holds no real money, places no real orders, and is
 not financial advice. Every company, price, holding, and return in the
-product is fictional simulated data.
+product is sample simulated data.
 
 Repository: <https://github.com/Czerny-Systems/public-inspired-investment-app>
 

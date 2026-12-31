@@ -1,5 +1,5 @@
 // Purpose: deterministic simulated pricing. Seeded RNG so every run and
-// every test sees identical fictional history. Labelled simulated always.
+// every test sees identical sample history. Labelled simulated always.
 namespace Northstar.Api.Services;
 
 public sealed class PricingService

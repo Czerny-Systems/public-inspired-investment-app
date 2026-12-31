@@ -50,7 +50,7 @@ export function AssetPage({ symbol, navigate }: { symbol: string; navigate: (r: 
         <Avatar name={asset.symbol} />
         <div style={{ flex: 1, minWidth: 200 }}>
           <h1 style={{ margin: 0 }}>{asset.symbol}</h1>
-          <p className="muted" style={{ margin: 0 }}>{asset.name} · {KIND_LABELS[asset.kind]} · fictional/simulated</p>
+          <p className="muted" style={{ margin: 0 }}>{asset.name} · {KIND_LABELS[asset.kind]} · sample/simulated</p>
         </div>
         <SimulatedBadge source={app.source} />
       </div>
@@ -105,7 +105,7 @@ export function AssetPage({ symbol, navigate }: { symbol: string; navigate: (r: 
       </div>
       <SectionHeader title={`About ${asset.name}`} />
       <GlassCard><p>{asset.blurb}</p>
-        <p className="muted">This is a fictional practice asset. Its price history is generated simulated data,
+        <p className="muted">This is a sample practice asset. Its price history is generated simulated data,
           not a market quote, and it cannot be bought with real money here.</p></GlassCard>
 
       <SectionHeader title="Related simulated assets" />

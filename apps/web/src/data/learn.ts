@@ -6,7 +6,7 @@ export const ARTICLES: LearnArticle[] = [
     summary: "A share is a slice of ownership in a business, with everything that implies.",
     body: ["When you buy a share of stock you buy a small ownership stake in a company. If the business grows and earns more over time, that stake can become more valuable. If the business struggles, it can lose value, and in the worst case become worthless.",
       "Stock prices move every trading day because buyers and sellers keep repricing what they think the business is worth. Short-term moves are mostly noise; long-term results track whether the underlying business actually creates value.",
-      "In Northstar Invest every company is fictional and every price is simulated, so you can practice the mechanics of buying, holding, and selling without real money at risk."] },
+      "In Northstar Invest every company is a sample company and every price is simulated, so you can practice the mechanics of buying, holding, and selling without real money at risk."] },
   { id: "etfs-explained", title: "ETFs: a basket in one ticker", category: "Basics", minutes: 5,
     summary: "How exchange-traded funds bundle many holdings into a single purchase.",
     body: ["An exchange-traded fund (ETF) holds a basket of assets, often hundreds of stocks or bonds, and trades on an exchange like a single stock. Buying one share gives you a slice of the whole basket.",

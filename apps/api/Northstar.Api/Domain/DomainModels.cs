@@ -1,5 +1,5 @@
 // Purpose: domain entities and enums for Northstar Invest (simulated).
-// Every entity here is fictional practice data. No broker, no real money,
+// Every entity here is sample practice data. No broker, no real money,
 // no real securities. The backend owns this state and defines truth.
 namespace Northstar.Api.Domain;
 
@@ -34,7 +34,7 @@ public static class DomainText
     }
 }
 
-/// <summary>A fictional simulated asset. History is oldest-first simulated closes.</summary>
+/// <summary>A sample simulated asset. History is oldest-first simulated closes.</summary>
 public sealed record AssetEntity(
     string Symbol, string Name, AssetKind Kind, string Category,
     decimal Price, decimal DayChangePct, IReadOnlyList<decimal> History,

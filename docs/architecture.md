@@ -218,9 +218,9 @@ five flat views do not justify one yet.
 
 ## The simulated market
 
-Both sides seed the same fictional catalog of seventeen assets across four
+Both sides seed the same sample catalog of seventeen assets across four
 kinds (`stock`, `etf`, `bond`, `crypto`), from NOVA and ATLS through the
-Northstar index, dividend, growth, and bond funds to fictional COIN and
+Northstar index, dividend, growth, and bond funds to sample COIN and
 ORB2. Prices come from a deterministic seeded simulation: 90 history points
 per asset generated from a stable per-symbol seed, so every run, screenshot,
 and test sees identical numbers. The starting portfolio is $1,250.00 of

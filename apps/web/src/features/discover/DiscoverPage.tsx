@@ -34,7 +34,7 @@ export function DiscoverPage({ navigate }: { navigate: (r: Route) => void }) {
   return (
     <div className="page">
       <h1>Discover</h1>
-      <p className="muted">A fictional simulated catalog for practice. Prices are invented and labelled simulated.</p>
+      <p className="muted">A sample simulated catalog for practice. Prices are invented and labelled simulated.</p>
       <SearchInput value={query} onChange={setQuery} label="Search simulated assets"
         placeholder="Search symbol, name, or type…" />
       <div className="chip-row" role="group" aria-label="Filter by category" style={{ marginTop: ".7rem" }}>

@@ -79,7 +79,7 @@ portfolios, proven by tests, and account deletion actually deletes.
 
 ## Phase 3: A living simulated market
 
-Prices that move, still fictional, still labelled.
+Prices that move, still sample, still labelled.
 
 - A simulated tick engine advances prices on a schedule using the same
   deterministic-walk spirit, seeded per asset, so behavior is
@@ -149,7 +149,7 @@ and contributions that blur it will not be merged.
 
 Explicitly out of scope at every phase: real orders, real money
 movement, real market data, personalized financial advice, margin,
-options, and crypto custody. The simulated COIN asset is a fictional
+options, and crypto custody. The simulated COIN asset is a sample
 practice instrument, not a step toward holding real crypto.
 
 ## How the roadmap changes

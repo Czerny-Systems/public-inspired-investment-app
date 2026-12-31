@@ -1,4 +1,4 @@
-// Purpose: fictional seed catalog/content. Every company, price, article
+// Purpose: seeded demo dataset catalog/content. Every company, price, article
 // author and post is invented practice material, labelled simulated.
 // Deterministic: same seed -> same prices on every machine and test run.
 using Northstar.Api.Domain;
@@ -15,23 +15,23 @@ public static class SeedData
 
     private static readonly AssetSeed[] AssetSeeds =
     {
-        new("NOVA", "Nova Semiconductor", AssetKind.Stock, "technology", 118m, 0.0018m, 0.018m, "Fictional chip designer used for practice orders.", 0.4m, 48_000_000_000m, "high"),
-        new("ATLS", "Atlas Cloud Systems", AssetKind.Stock, "technology", 84m, 0.0012m, 0.014m, "Fictional cloud infrastructure company.", 0m, 22_500_000_000m, "moderate"),
-        new("GRDN", "Garden Grocers", AssetKind.Stock, "consumer", 46m, 0.0006m, 0.008m, "Fictional regional grocery chain.", 2.1m, 3_800_000_000m, "low"),
-        new("SOLR", "Solara Energy", AssetKind.Stock, "energy", 62m, -0.0004m, 0.020m, "Fictional solar installer and battery maker.", 0m, 6_100_000_000m, "high"),
-        new("ORBT", "Orbital Dynamics", AssetKind.Stock, "aerospace", 210m, 0.0015m, 0.022m, "Fictional satellite and launch services firm.", 0m, 15_700_000_000m, "high"),
-        new("WAVE", "Wavefront Health", AssetKind.Stock, "healthcare", 54m, -0.0008m, 0.016m, "Fictional digital health platform.", 0m, 4_200_000_000m, "moderate"),
-        new("BRDG", "Bridgewater Railworks", AssetKind.Stock, "industrials", 132m, 0.0007m, 0.009m, "Fictional freight rail and logistics operator.", 1.6m, 18_900_000_000m, "low"),
-        new("LUMN", "Lumen & Co. Lighting", AssetKind.Stock, "consumer", 38m, 0.0003m, 0.011m, "Fictional home lighting and fixtures maker.", 1.1m, 1_900_000_000m, "moderate"),
-        new("FRST", "Forestline Timber", AssetKind.Stock, "materials", 71m, 0.0005m, 0.012m, "Fictional sustainable timber producer.", 2.8m, 5_400_000_000m, "moderate"),
-        new("PAYM", "Paymint Financial", AssetKind.Stock, "financials", 96m, 0.0010m, 0.015m, "Fictional payments processor for small shops.", 0.6m, 11_300_000_000m, "moderate"),
+        new("NOVA", "Nova Semiconductor", AssetKind.Stock, "technology", 118m, 0.0018m, 0.018m, "Sample chip designer used for practice orders.", 0.4m, 48_000_000_000m, "high"),
+        new("ATLS", "Atlas Cloud Systems", AssetKind.Stock, "technology", 84m, 0.0012m, 0.014m, "Sample cloud infrastructure company.", 0m, 22_500_000_000m, "moderate"),
+        new("GRDN", "Garden Grocers", AssetKind.Stock, "consumer", 46m, 0.0006m, 0.008m, "Sample regional grocery chain.", 2.1m, 3_800_000_000m, "low"),
+        new("SOLR", "Solara Energy", AssetKind.Stock, "energy", 62m, -0.0004m, 0.020m, "Sample solar installer and battery maker.", 0m, 6_100_000_000m, "high"),
+        new("ORBT", "Orbital Dynamics", AssetKind.Stock, "aerospace", 210m, 0.0015m, 0.022m, "Sample satellite and launch services firm.", 0m, 15_700_000_000m, "high"),
+        new("WAVE", "Wavefront Health", AssetKind.Stock, "healthcare", 54m, -0.0008m, 0.016m, "Sample digital health platform.", 0m, 4_200_000_000m, "moderate"),
+        new("BRDG", "Bridgewater Railworks", AssetKind.Stock, "industrials", 132m, 0.0007m, 0.009m, "Sample freight rail and logistics operator.", 1.6m, 18_900_000_000m, "low"),
+        new("LUMN", "Lumen & Co. Lighting", AssetKind.Stock, "consumer", 38m, 0.0003m, 0.011m, "Sample home lighting and fixtures maker.", 1.1m, 1_900_000_000m, "moderate"),
+        new("FRST", "Forestline Timber", AssetKind.Stock, "materials", 71m, 0.0005m, 0.012m, "Sample sustainable timber producer.", 2.8m, 5_400_000_000m, "moderate"),
+        new("PAYM", "Paymint Financial", AssetKind.Stock, "financials", 96m, 0.0010m, 0.015m, "Sample payments processor for small shops.", 0.6m, 11_300_000_000m, "moderate"),
         new("MKTX", "Northstar Total Market", AssetKind.Etf, "index", 240m, 0.0009m, 0.007m, "Simulated total-market index ETF.", 1.4m, 90_000_000_000m, "moderate"),
         new("DIVX", "Northstar Dividend", AssetKind.Etf, "dividend", 76m, 0.0005m, 0.006m, "Simulated dividend-focused ETF.", 3.2m, 27_000_000_000m, "low"),
         new("GRWX", "Northstar Growth", AssetKind.Etf, "growth", 164m, 0.0013m, 0.011m, "Simulated growth-stock ETF.", 0.3m, 34_000_000_000m, "high"),
         new("BNDX", "Northstar Bond Index", AssetKind.Bond, "bonds", 98m, 0.0002m, 0.002m, "Simulated broad bond index fund.", 3.6m, 55_000_000_000m, "low"),
         new("SHBX", "Northstar Short Bonds", AssetKind.Bond, "bonds", 52m, 0.00015m, 0.001m, "Simulated short-duration bond fund.", 4.0m, 19_000_000_000m, "low"),
-        new("COIN", "Comet Coin", AssetKind.Crypto, "crypto", 3200m, 0.0025m, 0.035m, "Fictional crypto asset, simulated prices only.", 0m, 8_600_000_000m, "very-high"),
-        new("ORB2", "Orbit Token", AssetKind.Crypto, "crypto", 145m, -0.0010m, 0.030m, "Fictional utility token, simulated prices only.", 0m, 1_200_000_000m, "very-high"),
+        new("COIN", "Comet Coin", AssetKind.Crypto, "crypto", 3200m, 0.0025m, 0.035m, "Sample crypto asset, simulated prices only.", 0m, 8_600_000_000m, "very-high"),
+        new("ORB2", "Orbit Token", AssetKind.Crypto, "crypto", 145m, -0.0010m, 0.030m, "Sample utility token, simulated prices only.", 0m, 1_200_000_000m, "very-high"),
     };
 
     public static List<AssetEntity> Assets(PricingService pricing) =>
@@ -60,7 +60,7 @@ public static class SeedData
             new[] { "basics", "stocks" },
             "When you buy a share of stock, you own a small piece of a real business: its factories, its brand, its future profits, and its problems. The price moves because buyers and sellers keep re-estimating what that piece is worth.",
             "Shareholders are last in line. Lenders and suppliers get paid before owners see anything, which is why stocks can fall hard when a company struggles, and why they have historically rewarded patient owners when companies grow.",
-            "In Northstar Invest every company is fictional and every price is simulated, so you can practice the mechanics of buying, holding, and selling without risking real money."),
+            "In Northstar Invest every company is a sample company and every price is simulated, so you can practice the mechanics of buying, holding, and selling without risking real money."),
         Article("etfs-and-index-funds", "ETFs and index funds, explained simply", "basics",
             "One purchase, hundreds of companies: how pooled funds spread risk.",
             new[] { "etfs", "diversification" },
@@ -133,7 +133,7 @@ public static class SeedData
         new("Rebalancing", "Buying and selling to return a portfolio to its target allocation.", "strategy"),
         new("Risk tolerance", "How much loss and volatility you can withstand without abandoning your plan.", "risk"),
         new("Share", "One unit of ownership in a company.", "basics"),
-        new("Simulated trading", "Practicing with fictional money and prices; results do not predict real markets.", "basics"),
+        new("Simulated trading", "Practicing with practice money and prices; results do not predict real markets.", "basics"),
         new("Unrealized gain/loss", "Profit or loss on a holding you still own, based on current price.", "portfolio"),
         new("Volatility", "How much and how fast a price swings.", "risk"),
         new("Watchlist", "A saved list of assets you are following without necessarily owning them.", "tools"),
@@ -187,7 +187,7 @@ public static class SeedData
     public static List<NotificationEntity> Notifications(DateTimeOffset now) => new()
     {
         new("seed-note-1", NotificationKind.System, "Welcome to Northstar Invest",
-            "This is a simulated practice account. Prices and companies are fictional; no real money moves.", false, now.AddDays(-2), null),
+            "This is a simulated practice account. Prices are simulated and companies are sample companies; no real money moves.", false, now.AddDays(-2), null),
         new("seed-note-2", NotificationKind.Learn, "Start with the basics",
             "The Learn library explains stocks, ETFs, diversification, and recurring buys in plain language.", false, now.AddDays(-2).AddHours(1), null),
         new("seed-note-3", NotificationKind.Community, "Community is simulated",

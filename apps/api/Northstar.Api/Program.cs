@@ -43,7 +43,7 @@ builder.Services.AddSwaggerGen(options =>
         Title = "Northstar Invest API (simulated)",
         Version = "v1",
         Description = "Simulated investing practice API by Czerny Systems. " +
-                      "All companies, prices, and posts are fictional practice " +
+                      "All companies, prices, and posts are sample practice " +
                       "data; no real trading, no real money.",
     });
 });

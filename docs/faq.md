@@ -16,7 +16,7 @@ study inspired by the clean design language of modern investing apps.
 No, and no. Northstar Invest is not a brokerage, is not affiliated with
 or endorsed by Public or any other brokerage, holds no real money, and
 places no real orders. Every company, price, holding, and return is
-fictional simulated data for practice. Nothing in the app is financial
+sample simulated data for practice. Nothing in the app is financial
 advice. Real trading would require broker-dealer licensing or a licensed
 partner, identity verification, and market-data licenses. That is
 explicitly out of scope; see the licensing gate in the
@@ -25,7 +25,7 @@ explicitly out of scope; see the licensing gate in the
 ### Are the companies and prices real?
 
 No. Nova Semiconductor, Atlas Cloud Systems, Comet Coin, and the rest of
-the ten-asset catalog are fictional. Prices come from a deterministic
+the ten-asset catalog are sample data. Prices come from a deterministic
 simulated walk, identical on every run, so demos and tests are stable.
 Prices do not move during a session in the current version. A ticking
 simulated market is a roadmap phase and will stay labelled simulated.

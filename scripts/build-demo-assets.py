@@ -37,7 +37,7 @@ DESKTOP_SCREENS = ["home", "portfolio", "discover"]  # captured desktop routes
 DEMO_FLOW = [  # animated tour order with on-screen captions
     ("home", "Home", "Simulated portfolio at a glance"),
     ("portfolio", "Portfolio", "Holdings, allocation and practice cash"),
-    ("asset", "Asset detail", "NOVA candles, clearly fictional"),
+    ("asset", "Asset detail", "NOVA candles, clearly sample"),
     ("discover", "Discover", "Browse simulated companies and funds"),
     ("watchlist", "Watchlists", "Track practice ideas before trading"),
 ]

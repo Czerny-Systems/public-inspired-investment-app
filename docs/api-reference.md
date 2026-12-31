@@ -172,7 +172,7 @@ It returns a plain-text health status rather than the JSON above.
 
 ### GET /api/v1/assets
 
-The full simulated catalog: seventeen fictional assets sorted by symbol,
+The full simulated catalog: seventeen sample assets sorted by symbol,
 each with 90 points of simulated price history, oldest first. The last
 history point is the current simulated `price`; `dayChangePct` compares
 the last two points. Every asset carries `isSimulated: true`.
@@ -193,7 +193,7 @@ read the live response for exact current values):
   "price": 148.92,
   "dayChangePct": 0.81,
   "history": [119.53, 120.85, "... 86 more points ...", 147.73, 148.92],
-  "blurb": "Fictional chip designer used for practice orders.",
+  "blurb": "Sample chip designer used for practice orders.",
   "dividendYieldPct": 0.4,
   "simulatedMarketCapUsd": 48000000000,
   "riskLevel": "high",
@@ -205,23 +205,23 @@ read the live response for exact current values):
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `symbol` | string | Uppercase ticker of a fictional asset |
-| `name` | string | Fictional company or fund name |
+| `symbol` | string | Uppercase ticker of a sample asset |
+| `name` | string | Demo company or fund name |
 | `kind` | string | One of `stock`, `etf`, `bond`, `crypto` |
 | `category` | string | Sector/theme, e.g. `technology`, `index`, `bonds` |
 | `price` | number | Current simulated price in USD |
 | `dayChangePct` | number | Simulated percent change, e.g. `0.81` = +0.81% |
 | `history` | number[] | 90 simulated closing prices, oldest first |
-| `blurb` | string | One-line description; fictional companies say so |
+| `blurb` | string | One-line description; sample companies say so |
 | `dividendYieldPct` | number | Simulated yield percent; `0` when none |
-| `simulatedMarketCapUsd` | number | Fictional market cap, labelled simulated in the field name |
+| `simulatedMarketCapUsd` | number | Sample market cap, labelled simulated in the field name |
 | `riskLevel` | string | `low`, `moderate`, `high`, or `very-high` |
 | `week52Low` / `week52High` | number | Min/max of the simulated history window |
 | `isSimulated` | boolean | Always `true` |
 
 Catalog: NOVA, ATLS, GRDN, SOLR, ORBT, WAVE, BRDG, LUMN, FRST, PAYM
 (stocks); MKTX, DIVX, GRWX (ETFs); BNDX, SHBX (bond funds); COIN, ORB2
-(fictional crypto). Prices come from a deterministic seeded simulation,
+(sample crypto). Prices come from a deterministic seeded simulation,
 stable across restarts, and do not tick during a session. The web app's
 demo fallback carries the same catalog for offline use.
 
@@ -663,7 +663,7 @@ category }`, sorted by term; `q` filters term and definition text.
 
 ## Profile and preferences
 
-The single simulated practice profile. The email is a fictional
+The single simulated practice profile. The email is a sample
 `.example` address; no account exists behind it.
 
 ```http
@@ -713,7 +713,7 @@ POST /api/v1/notifications/read-all
   "id": "seed-note-1",
   "kind": "system",
   "title": "Welcome to Northstar Invest",
-  "body": "This is a simulated practice account. Prices and companies are fictional; no real money moves.",
+  "body": "This is a simulated practice account. Prices are simulated and companies are sample companies; no real money moves.",
   "isRead": false,
   "createdAtUtc": "2026-12-29T21:00:00Z",
   "relatedSymbol": null

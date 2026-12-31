@@ -1,0 +1,22 @@
+/* Purpose: the liquid-glass material. Layered gradients fake refraction:
+   a bright specular rim on the top edge, a soft caustic glow bottom-left,
+   backdrop blur + saturation, and a hairline stroke. */
+.glass{
+  position:relative;
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 42%,rgba(255,255,255,.06) 78%,rgba(125,216,255,.08)),
+    var(--glass);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  border:1px solid var(--stroke-soft);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,var(--specular),transparent 1.5px,transparent 55%,rgba(255,255,255,.06));
+  opacity:.5;mask:linear-gradient(#000,#000)}
+.glass-strong{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 45%,rgba(180,154,255,.10)),var(--glass-2)}
+.glass-press{transition:transform var(--dur) var(--spring),background var(--dur) var(--ease)}
+.glass-press:hover{background-color:var(--glass-2)}
+.glass-press:active{transform:scale(.975)}
+@supports not (backdrop-filter:blur(1px)){.glass{background:rgba(22,24,28,.94)}}

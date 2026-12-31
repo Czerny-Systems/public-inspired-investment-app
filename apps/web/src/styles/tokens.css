@@ -1,0 +1,19 @@
+/* Purpose: design tokens. Black liquid glass: near-black canvas, frosted
+   translucent surfaces, specular top-edge highlights, springy motion. */
+:root{
+  --bg:#000; --bg-2:#07080a; --ink:#f5f7fa; --muted:#a7b0bc; --faint:#6e7885;
+  --glass:rgba(255,255,255,.07); --glass-2:rgba(255,255,255,.11); --glass-3:rgba(255,255,255,.16);
+  --stroke:rgba(255,255,255,.14); --stroke-soft:rgba(255,255,255,.08);
+  --specular:rgba(255,255,255,.55);
+  --accent:#7dd8ff; --accent-2:#b49aff; --up:#3ddc97; --down:#ff7a72; --warn:#ffc24d;
+  --radius:22px; --radius-sm:14px; --radius-pill:999px;
+  --blur:22px; --sat:160%;
+  --shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
+  --spring:cubic-bezier(.32,1.4,.36,1); --ease:cubic-bezier(.25,.8,.25,1);
+  --dur:.38s; --tabbar-h:76px; --topbar-h:64px; --content-max:1060px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+}
+[data-glass="subtle"]{--glass:rgba(255,255,255,.045);--glass-2:rgba(255,255,255,.07);--blur:14px}
+[data-glass="vivid"]{--glass:rgba(255,255,255,.11);--glass-2:rgba(255,255,255,.17);--blur:30px;--sat:190%}
+@media (prefers-reduced-motion:reduce){:root{--dur:.01s}}
+[data-motion="reduce"]{--dur:.01s}
